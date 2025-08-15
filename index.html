@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minha Lista de Tarefas</title>
+
+  <!-- Estilo externo -->
+  <link rel="stylesheet" href="/src/css/style.css" />
+</head>
+<body>
+  <h1>Minha Lista de Tarefas</h1>
+
+  <div id="mensagem-sucesso" role="alert" style="display:none; color: green; margin-bottom: 1rem;"></div>
+
+  <!-- ======== Seção Projetos ======== -->
+  <section id="seção-projetos" aria-label="Gerenciamento de Projetos">
+    <h2>Projetos</h2>
+
+    <!-- Formulário para adicionar projetos -->
+    <form id="form-projeto" aria-label="Formulário para adicionar projetos">
+      <input id="nome-projeto" type="text" placeholder="Nome do projeto" required aria-required="true" />
+      <button type="submit">Adicionar Projeto</button>
+    </form>
+
+    <!-- Título do projeto selecionado -->
+    <h3 id="projeto-atual">Projeto atual: Nenhum</h3>
+
+    <!-- Lista de projetos -->
+    <ul id="lista-projetos" aria-live="polite" aria-label="Lista de projetos"></ul>
+  </section>
+
+  <hr />
+
+  <!-- ======== Seção Tarefas ======== -->
+  <section id="seção-tarefas" aria-label="Gerenciamento de Tarefas">
+    <h2>Tarefas</h2>
+
+    <!-- Formulário para adicionar tarefas -->
+    <form id="form-tarefa" aria-label="Formulário para adicionar tarefas">
+      <input id="titulo-tarefa" type="text" placeholder="Título da tarefa" required aria-required="true" />
+
+      <label for="data-tarefa">Data de Vencimento:</label>
+      <input id="data-tarefa" type="date" required />
+
+      <label for="prioridade-tarefa">Prioridade:</label>
+      <select id="prioridade-tarefa" aria-label="Prioridade da tarefa">
+        <option value="baixa">Baixa</option>
+        <option value="média">Média</option>
+        <option value="alta">Alta</option>
+      </select>
+
+      <label for="projeto-tarefa">Projeto:</label>
+      <select id="projeto-tarefa" aria-label="Projeto da tarefa"></select>
+
+      <button type="submit">Adicionar Tarefa</button>
+    </form>
+
+    <!-- Lista de tarefas -->
+    <ul id="lista-tarefas" aria-live="polite" aria-label="Lista de tarefas"></ul>
+  </section>
+
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>
